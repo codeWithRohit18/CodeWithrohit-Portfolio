@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Education Timeline</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='home.css')}}">
+  <link rel="stylesheet" href="{{url_for('static',filename='eduction.css')}}">
+</head>
+
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <a href="{{url_for('home')}}">Home</a>
+      <a href="#education">Education</a>
+    </nav>
+  </header>
+
+  <!-- ===== TIMELINE ===== -->
+  <main class="timeline-wrap" id="education" aria-label="Education timeline">
+    <div class="timeline-line" aria-hidden="true"></div>
+
+    <!-- ITEM 1: LEFT -->
+    <article class="timeline-item left delay-1" data-pos="left">
+      <div class="dot pulse" aria-hidden="true"></div>
+      <div class="card" role="group" aria-labelledby="school1">
+        <h3 id="school1">Master Of Computer Application in Data Science (MCA DS)</h3>
+        <p class="role">University: SPPU</p>
+        <p class="role">College: D.Y.Patil School of MCA </p>
+        <p class="role">Academic Year: 2025–27</p>
+        <p class="role">Status: Pursuing</p>
+      </div>
+    </article>
+
+    <!-- ITEM 2: RIGHT -->
+    <article class="timeline-item right delay-2" data-pos="right">
+      <div class="dot" aria-hidden="true"></div>
+      <div class="card" role="group" aria-labelledby="school2">
+        <h3 id="school2">Bachelor of Business Administration in Computer Application (BBA CA)</h3>
+        <p class="role">University: SPPU</p>
+        <p class="role">College: MIT Art's Commerce & Science</p>
+        <p class="role">Academic Year: 2022–25</p>
+        <p class="role">CGPA: 7.67</p>
+      </div>
+    </article>
+
+    <!-- ITEM 3: LEFT -->
+    <article class="timeline-item left delay-3" data-pos="left">
+      <div class="dot" aria-hidden="true"></div>
+      <div class="card" role="group" aria-labelledby="school3">
+        <h3 id="school3">12th – Higher Secondary Education</h3>
+        <p class="role">College: Shri Sayajinath Maharaj Vidhyla School & Jr.College</p>
+        <p class="role">Board: Maharashtra State Board</p>
+        <p class="role">Year: 2022</p>
+        <p class="role">Percentage: 58.50</p>
+      </div>
+    </article>
+
+    <!-- ITEM 4: RIGHT -->
+    <article class="timeline-item right delay-4" data-pos="right">
+      <div class="dot" aria-hidden="true"></div>
+      <div class="card" role="group" aria-labelledby="school4">
+        <h3 id="school4">10th – Secondary School Certificate (SSC)</h3>
+        <p class="role">School: Shri Sayajinath Maharaj Vidhyla </p>
+        <p class="role">Board: Maharashtra State Board</p>
+        <p class="role">Year: 2020</p>
+        <p class="role">Percentage: 73.20</p>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== ANIMATION SCRIPT ===== -->
+  <script>
+    const items = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.18 });
+
+    items.forEach(i => observer.observe(i));
+
+    items.forEach(item => {
+      item.setAttribute('tabindex', '0');
+      item.addEventListener('focus', () => item.classList.add('in-view'));
+    });
+  </script>
+</body>
+</html>
